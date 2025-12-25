@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄 Noel cho Linh 🎄</title>
+
+<style>
+body{
+  margin:0; min-height:100vh; overflow:hidden;
+  background:radial-gradient(circle at top,#3a005c,#12001f);
+  font-family:monospace; color:#fff;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center;
+}
+.fall{position:fixed; top:-20px; pointer-events:none; animation:fall linear infinite;}
+@keyframes fall{to{transform:translateY(120vh)}}
+
+.tree{font-size:32px; line-height:1.1; position:relative;}
+.star{color:gold; text-shadow:0 0 25px gold; position:relative; z-index:2;}
+.light{animation:blink 1.3s infinite alternate;}
+@keyframes blink{0%{color:red}25%{color:gold}50%{color:hotpink}75%{color:cyan}100%{color:lime}}
+
+.gifts{margin-top:10px; font-size:38px; display:flex; gap:10px;}
+.gift{cursor:pointer; filter:drop-shadow(0 0 8px rgba(255,200,80,.8));}
+
+input{margin-top:14px; padding:12px 22px; border-radius:30px; border:none; font-size:18px;}
+button{margin-top:12px; padding:14px 34px; border-radius:40px; border:none;
+  font-size:18px; background:linear-gradient(135deg,#ff5fa2,#ff85c2);
+  color:#fff; cursor:pointer; box-shadow:0 0 30px rgba(255,120,180,.9);}
+
+#msg{display:none; margin-top:18px; font-size:32px; color:#ffb6d9; text-shadow:0 0 20px pink;}
+#sub{display:none; margin-top:8px; font-size:20px; color:#ffd7ea;}
+#error{display:none; margin-top:6px; color:#ccc;}
+
+.word{position:fixed; top:50%; left:50%; font-size:26px; color:#fff;
+  text-shadow:0 0 10px #ffb6d9;
+  animation:orbit 4s linear forwards;}
+@keyframes orbit{
+  from{transform:rotate(0deg) translateX(0px);}
+  to{transform:rotate(360deg) translateX(180px); opacity:0;}
+}
+
+/* 💖 HALO */
+.halo{
+  position:absolute; left:50%; top:-10px;
+  width:120px; height:120px; border-radius:50%;
+  animation:spin 6s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.halo span{position:absolute; font-size:18px;}
+
+.firework{position:fixed; font-size:18px; animation:boom 1.6s ease-out forwards;}
+@keyframes boom{
+  to{transform:translate(var(--x),var(--y)) scale(1.8); opacity:0}
+}
+
+.shooting{position:fixed; top:-20px; left:-20px; font-size:18px;
+  animation:shoot 1.4s linear forwards;}
+@keyframes shoot{to{transform:translate(120vw,120vh); opacity:0}}
+</style>
+</head>
+
+<body>
+
+<script>
+/* ❄ 💖 ⭐ RƠI DÀY */
+const icons=["❄","💖","⭐"];
+for(let i=0;i<320;i++){
+  const f=document.createElement("div");
+  f.className="fall";
+  f.innerHTML=icons[Math.floor(Math.random()*icons.length)];
+  f.style.left=Math.random()*100+"vw";
+  f.style.fontSize=14+Math.random()*22+"px";
+  f.style.opacity=Math.random();
+  f.style.animationDuration=3+Math.random()*6+"s";
+  document.body.appendChild(f);
+}
+
+/* 🌠 SAO BĂNG */
+setInterval(()=>{
+  const s=document.createElement("div");
+  s.className="shooting";
+  s.textContent="🌟";
+  s.style.left=Math.random()*20+"vw";
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),1500);
+},3500);
+</script>
+
+<div class="tree">
+  <div class="halo" id="halo"></div>
+  <span class="star">⭐</span><br>
+  <span class="light">***</span><br>
+  <span class="light">*****</span><br>
+  <span class="light">*******</span><br>
+  <span class="light">*********</span><br>
+  <span class="light">***********</span><br>
+  <span class="light">*************</span><br>
+  <span class="light">***************</span><br>
+  <span class="light">*****************</span><br>
+  <span class="light">*******************</span><br>
+  <span class="light">*********************</span><br>
+  |||<br>|||
+</div>
+
+<div class="gifts">
+  <span class="gift" onclick="dropWord(0)">🎁</span>
+  <span class="gift" onclick="dropWord(1)">🎁</span>
+  <span class="gift" onclick="dropWord(2)">🎁</span>
+  <span class="gift" onclick="dropWord(3)">🎁</span>
+  <span class="gift" onclick="dropWord(4)">🎁</span>
+</div>
+
+<input id="nameInput" placeholder="Nhập tên vào đây nha 💕">
+<button onclick="openGift()">🎶 MỞ QUÀ NOEL 🎶</button>
+
+<div id="msg">🎄 Mery chít mợt Linh 🎄</div>
+<div id="sub">Nhớ bánh Creampie Velvet của anh đấy nhé =]]]</div>
+<div id="error">🙈 Chưa đúng tên rồi…</div>
+
+<audio id="music">
+  <source src="jingle-bells.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const words=["Chúc","Em","Giáng","Sinh","An Lành"];
+let used=[false,false,false,false,false];
+
+function fireworks(){
+  for(let i=0;i<80;i++){
+    const f=document.createElement("div");
+    f.className="firework";
+    f.textContent="💖";
+    f.style.setProperty("--x",(Math.random()*400-200)+"px");
+    f.style.setProperty("--y",(Math.random()*300-150)+"px");
+    f.style.left="50%"; f.style.top="45%";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1600);
+  }
+}
+
+function haloHearts(){
+  const h=document.getElementById("halo");
+  h.innerHTML="";
+  for(let i=0;i<12;i++){
+    const s=document.createElement("span");
+    s.textContent="💖";
+    s.style.left=50+40*Math.cos(i*30*Math.PI/180)+"px";
+    s.style.top=50+40*Math.sin(i*30*Math.PI/180)+"px";
+    h.appendChild(s);
+  }
+}
+
+function dropWord(i){
+  if(used[i]) return;
+  used[i]=true;
+  const w=document.createElement("div");
+  w.className="word";
+  w.textContent=words[i];
+  document.body.appendChild(w);
+  setTimeout(()=>w.remove(),4000);
+}
+
+function openGift(){
+  const name=document.getElementById("nameInput").value.trim().toLowerCase();
+  if(name==="linh"){
+    document.getElementById("error").style.display="none";
+    document.getElementById("msg").style.display="block";
+    document.getElementById("sub").style.display="block";
+    document.getElementById("music").play();
+    fireworks();
+    haloHearts();
+  }else{
+    document.getElementById("error").style.display="block";
+  }
+}
+</script>
+
+</body>
+</html>
